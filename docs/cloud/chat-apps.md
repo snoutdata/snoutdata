@@ -34,7 +34,8 @@ Add SnoutData to your chat app with the address of SnoutData's MCP server:
 https://mcp.snoutdata.com/mcp
 ```
 
-Where to add it in each app is just below.
+Where to add it in each app is just below. In ChatGPT there is nothing to paste: SnoutData is in
+its plugin directory.
 
 </Step>
 
@@ -62,9 +63,11 @@ anything, and shows each result as a card.
 
 <TabItem value="chatgpt" label="ChatGPT">
 
-1. Open **Settings**, then **Plugins**.
-2. Choose the **+** button, then **Add custom MCP server**.
-3. Paste `https://mcp.snoutdata.com/mcp` as its address and choose **OAuth** to sign in.
+SnoutData is in ChatGPT's plugin directory:
+
+1. Open [SnoutData in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af8b83560c08191b429e364eae3c294),
+   or search for SnoutData under **Plugins**.
+2. Choose **Try in chat** and sign in with your SnoutData account.
 
 </TabItem>
 

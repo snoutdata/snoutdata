@@ -11,6 +11,14 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-11-30
+
+- **SnoutData is in ChatGPT's plugin directory.** Open
+  [SnoutData in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af8b83560c08191b429e364eae3c294)
+  or search for it under Plugins, choose Try in chat and sign in with your SnoutData account.
+  Claude and other MCP apps connect with the address `https://mcp.snoutdata.com/mcp`.
+  [How to connect](./chat-apps.md).
+
 ## 2026-11-27
 
 - **Realtime has a switch, and starts off.** Turn it on from your project's Realtime tab, Studio's
