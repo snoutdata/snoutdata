@@ -11,6 +11,15 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-01
+
+- **Your project page shows your containers, and your own server as yours.** Each container is on
+  the stack map, in Services and in Resources, with its memory cap and what it holds; one that ran
+  out of memory turns the status amber and says when. On a paid plan's own server every service is
+  shown as your project's, a service your project does not use reads Off (Functions: No functions
+  deployed), Resources shows everything the server runs, and Your servers splits its memory into
+  what the server keeps, services, databases and what is free.
+
 ## 2026-11-30
 
 - **SnoutData is in ChatGPT's plugin directory.** Open
