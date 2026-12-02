@@ -11,6 +11,15 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-02
+
+- **Container logs keep what matters.** A line repeated within a minute is kept once with a count,
+  and a container's last five minutes are kept when it stops, even past the day's allowance.
+- **Each container's memory over time.** The Memory button draws the last 24 hours or 7 days, with
+  each time it ran out of memory.
+- **On your own server, set the memory of each part.** In Resources, cap the database, each service
+  and each container.
+
 ## 2026-12-01
 
 - **Your project page shows your containers, and your own server as yours.** Each container is on
