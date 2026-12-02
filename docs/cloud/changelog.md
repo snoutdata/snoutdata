@@ -19,6 +19,7 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
   each time it ran out of memory.
 - **On your own server, set the memory of each part.** In Resources, cap the database, each service
   and each container.
+- **Team owners can now remove their team** from Team billing.
 
 ## 2026-12-01
 
