@@ -29,7 +29,7 @@ Per project, unless the row says otherwise.
 | Database connections in the pool | 20 | 40 | 80 |
 | Connections in [session mode](connection-pooling#the-two-modes) | 50 | 100 | 200 |
 | API requests a minute | 600 | 3,000 | 6,000 |
-| Memory | 512 MB | 1 GB | 2 GB |
+| Memory | 768 MB | 2 GB, on its own server | 4 GB, on its own server |
 | CPU | 0.5 | 1.0 | 2.0 |
 | Idle projects | paused after 7 days | never paused | never paused |
 | Backups kept | 7 days | 7 days | 14 days |
