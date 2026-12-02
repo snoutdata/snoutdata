@@ -19,6 +19,10 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
   shown as your project's, a service your project does not use reads Off (Functions: No functions
   deployed), Resources shows everything the server runs, and Your servers splits its memory into
   what the server keeps, services, databases and what is free.
+- **Resources on your own server shows what each part uses, measured by the server.** Nothing is set
+  aside per part: the database, each container and each service show what they use now (a container
+  against its memory cap), Reserved is what the server uses to run your project, and Free is what is
+  left for any part to use.
 
 ## 2026-11-30
 
