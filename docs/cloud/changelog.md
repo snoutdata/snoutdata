@@ -11,6 +11,22 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-05
+
+- Turning on the data API lists any table in `public` the app key could read and change with row
+  level security off, and asks before going on. `snoutdata db logins` makes a database login for a
+  service with only the grants it needs. Turning on auth keeps the default grants a project
+  removed. The CLI tries a read again when the network edge gives no answer, and names the host and
+  ray id when it fails.
+- Users who sign in to your own app can use Realtime: register your backend's public signing key
+  with `snoutdata keys signing set` (a JWKS URL, a JWKS file or a PEM), and Realtime accepts the
+  tokens it signs, with your own claims in `snout_identity.claims()`. In `@snoutdata/client`,
+  `realtime.accessToken` joins with them.
+- Tokens your backend signs with a registered signing key also work with the data API and storage
+  while Realtime is on for the project. Before a database router or the front door restarts, open
+  connections are told with error `57P01`, so clients connect again at once. A login without
+  CONNECT on the database is told how to grant it.
+
 ## 2026-12-02
 
 - **Container logs keep what matters.** A line repeated within a minute is kept once with a count,

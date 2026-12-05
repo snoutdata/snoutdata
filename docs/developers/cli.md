@@ -251,13 +251,15 @@ it as `serverSilent`. The state shown is the last one its server sent before it 
 
 ```
 snoutdata products [--ref REF]
-snoutdata products enable  auth|storage|data-api|push|realtime [--ref REF]
+snoutdata products enable  auth|storage|data-api|push|realtime [--ref REF] [--yes]
 snoutdata products disable auth|storage|data-api|push|realtime [--ref REF]
 ```
 
 Whether a project's auth (user sign-up and sign-in), storage (files), data API (REST and
 GraphQL over its tables), [push notifications](/stack/push) and [Realtime](/stack/realtime) are on,
-and switching them. Switching push
+and switching them. Switching the data API on first lists any table in `public` the app key could
+read and change with row level security off, and asks; `--yes` turns it on without asking, and a
+script without it stops with the list ([roles and grants](/stack/roles)). Switching push
 on or off restarts the database once. A switch asks for the change and the host
 makes it within about a minute, so `products` may show `waiting for the host` for a moment. The
 data API is on every plan, including free. Realtime is off until you switch it on, and then
@@ -551,6 +553,22 @@ statements with their values taken out, so no literal is in the list. The extens
 every SnoutData database; if it has not been created yet, the command says so and gives the one
 statement that switches it on.
 
+### `db logins`
+
+```
+snoutdata db logins [--ref REF]
+snoutdata db logins create NAME [--select T,..] [--insert T,..] [--update T,..] [--delete T,..] [--statement-timeout 10s]
+snoutdata db logins rotate NAME
+snoutdata db logins revoke NAME [--yes]
+```
+
+A database login for a service, with only the grants it needs. `create` makes the password on your
+machine, sends only its SCRAM-SHA-256 verifier, and prints the connection string once. The login gets
+`CONNECT` on the database, `USAGE` on the schemas named, the table privileges asked for (a table is
+`name` in `public` or `schema.name`), and `USAGE` on the sequences behind the tables it may insert
+into. `rotate` gives it a new password; `revoke` removes it and its grants, after asking. Only logins
+the owner made are listed, rotated or removed. [Roles and grants](/stack/roles#a-login-for-a-service).
+
 ### `db reset-password`
 
 ```
@@ -828,6 +846,10 @@ its enum rather than as `unknown`.
 ```
 snoutdata keys [--ref REF]
 snoutdata keys rotate --force [--ref REF]
+snoutdata keys signing [--ref REF]
+snoutdata keys signing set --jwks-url URL | --jwks-file FILE | --pem-file FILE [--kid K]
+                           [--issuer ISS] [--audience AUD] [--ref REF]
+snoutdata keys signing clear [--ref REF]
 ```
 
 The two API keys the project's HTTP stack is reached with. The app key is for a browser;
@@ -837,6 +859,12 @@ The command says which is which every time, because in a terminal they look iden
 `rotate` invalidates every key already issued, including any shipped to a browser, which is why it
 insists on `--force`. Users' access tokens stop too, but their sessions refresh with the new app
 key, so nobody is signed out. It answers once the new keys work on the project.
+
+`keys signing` registers the public keys your own backend signs user tokens with, for when your
+users sign in to your own system rather than to the project. Realtime then accepts those tokens
+beside the project's own, and your policies read their claims. A JWKS URL, a JWKS file and a PEM
+public key are all accepted; a file holding a private key is refused before anything is sent.
+`set` replaces what was there. See [Your users live in your own system](/stack/own-users).
 
 ### `functions`
 

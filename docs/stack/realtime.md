@@ -107,6 +107,9 @@ create policy "members write to their rooms" on snout_live.signals
 const room = db.live.topic('room:42', { config: { private: true } })
 ```
 
+When your users sign in to your own system rather than to the project, your backend signs their
+tokens with a key you register: [Your users live in your own system](/stack/own-users).
+
 A `select` policy lets a user join and receive; an `insert` policy lets them send. With neither,
 the join is refused. A send the policy refuses is answered with an error when you asked for an
 acknowledgement (`signal: { ack: true }`), so the client says `error` rather than timing out.

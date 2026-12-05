@@ -60,3 +60,22 @@ owner. The connection string stays the same in both modes.
 - The dashboard's SQL editor.
 - The project's own services, such as the data API and Auth.
 - The project's [containers](/stack/containers), over their internal address.
+
+## Idle connections and serverless clients
+
+Neither the pool nor a cluster's router closes a client connection for being idle, so there is no idle
+timeout to set. A connection with no traffic for 5 minutes gets TCP keepalives from our side, so a
+firewall or NAT between you and the database does not forget it. A client that stops answering them,
+such as a serverless container frozen between requests, is disconnected.
+
+When the pool or the router restarts, for an upgrade or a move, its open connections end and clients
+connect again.
+
+For AWS Lambda and other serverless functions:
+
+- Use transaction mode, the default, and a pool of 1 or 2 connections per container.
+- Close connections idle for less than your network's idle cutoff. An AWS NAT gateway forgets a flow
+  idle for 350 seconds, so 4 minutes is a good value.
+- Turn on TCP keepalive in the driver (`keepAlive: true` in node-postgres).
+- When a statement fails with a connection error (`Connection terminated unexpectedly`, `ECONNRESET`),
+  run it once more on a new connection if it is safe to repeat.

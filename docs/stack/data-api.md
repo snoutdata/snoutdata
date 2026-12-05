@@ -78,6 +78,10 @@ in `Authorization` and `Snout-Key` stays as it was: that is what makes `snout_id
 than nobody. The server key bypasses policies entirely and belongs on a server you control
 and nowhere else.
 
+Turning the data API on lists any table in `public` that would be open to the app key with row level
+security off, and asks before going on. [Roles and grants](/stack/roles) says which role each request
+runs as, what a new table is granted, and how to keep `public` closed until you grant each table.
+
 ## Which tables appear
 
 The ones in the schemas the API is exposed on (`public` by default). A table you do not want on the
