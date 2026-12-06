@@ -14,6 +14,28 @@ the notes for the version you just got the first time it opens after an update. 
 
 Downloads for every version are on [GitHub](https://github.com/snoutdata/studio/releases).
 
+## 1.0.61 (2026-12-06)
+
+**Agents**
+
+- **The SnoutData skill for your own agent.** Settings, Agent access, Skill installs it for Claude
+  Code, Codex, opencode or other agents, for all projects or in one. The agent asks the app what it
+  can do and calls it with `curl`; your passwords and keys stay in the app.
+- **See and edit the skill.** Show SKILL.md shows the text an install writes, Edit changes an
+  installed copy, and Reset to default puts the app's text back.
+- **Copy it by hand**: a prompt to paste, or the whole `SKILL.md`, for any other agent.
+- **One tool for every action.** An agent's MCP config can give it one tool in place of the whole
+  list, and it asks that tool for the others. An agent that reads UTCP finds the same tools at
+  `/utcp`.
+- Claude Code and Codex in the agent console call the app as one tool, without asking their own
+  permission first.
+- An agent sees a table it just created when it lists or describes tables.
+
+**Projects**
+
+- Turning on a project's data API first lists the tables it would open with nothing to limit their
+  rows, and turns on only once you choose **Turn on anyway**.
+
 ## 1.0.55 (2026-10-21)
 
 **The assistant**
