@@ -38,6 +38,16 @@ claude mcp add-json snoutdata --scope user '{"type":"http","url":"http://127.0.0
 The token authorizes the agent; keep it private. Use **Regenerate token** to revoke the old
 one.
 
+### One tool for every action
+
+Turn on **One tool for every action** and the config gives the agent one tool in place of the
+whole list. The agent asks that tool for the others when it needs them, so every request it sends
+stays small, however many actions the app has. Anything that changes the app still asks you
+first.
+
+An agent that reads UTCP finds the same tools at `http://127.0.0.1:7311/utcp`, with the same
+token. For an agent that runs commands, the [SnoutData skill](skill) is the simplest way in.
+
 ## Auditing
 
 Queries the agent runs are recorded in your query history, the same as queries you run
