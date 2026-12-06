@@ -37,6 +37,11 @@ to reinstall.
 Every place it is installed is listed under **Installed**, and **Remove** takes it out again.
 Remove only deletes a copy the app installed.
 
+**Show SKILL.md** shows the text an install writes for the agent you picked. **Edit**, next to an
+installed copy, opens its `SKILL.md` in the app; change what you like and **Save**. Your changes
+stay when the app's address changes, and **Reset to default** puts the app's own text back. Keep
+the `name: snout-plugin` line at the top: it is how the app knows the copy is its own.
+
 ## Copy it by hand
 
 For an agent that is not in the list, the **Copy it by hand** card gives you two things:
