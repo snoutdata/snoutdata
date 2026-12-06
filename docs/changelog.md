@@ -14,7 +14,7 @@ the notes for the version you just got the first time it opens after an update. 
 
 Downloads for every version are on [GitHub](https://github.com/snoutdata/studio/releases).
 
-## 1.0.61 (2026-12-06)
+## 1.0.62 (2026-12-06)
 
 **Agents**
 
