@@ -650,6 +650,15 @@ its own. With no mode, it prints the current one. See [connection pooling](/clou
 A cluster's mode is `cluster settings --pool-mode`. Reading needs the project's infrastructure
 settings; changing needs Full access or the owner.
 
+```
+snoutdata db pool clients N|default [--ref REF]
+```
+
+How many clients may connect at once, a plain project's and a cluster's alike: a whole number from 20
+up to 5,000 on a paid plan (500 on Free), or `default` for 25 per database connection in the pool. A
+cluster's router restarts once to take it. See
+[how many clients may connect](/cloud/connection-pooling#how-many-clients-may-connect).
+
 ### `db export`
 
 ```

@@ -2,7 +2,7 @@
 id: connection-pooling
 title: Connection pooling
 sidebar_label: Connection pooling
-description: Every SnoutData Cloud project has a connection pool. What transaction mode and session mode each do, how to choose with the dashboard or snoutdata db pool, what keeps working in transaction mode, and which connections go straight to the database.
+description: Every SnoutData Cloud project has a connection pool. What transaction mode and session mode each do, how to choose with the dashboard or snoutdata db pool, how many clients may connect and how to change it, what keeps working in transaction mode, and which connections go straight to the database.
 ---
 
 # Connection pooling
@@ -31,6 +31,27 @@ The pool grows with the project's plan, and many clients use each of its databas
 Each plan's pool has 20 database connections for every 512 MB of the project's memory, and a dedicated
 project's follows the memory of its size. A cluster has this many on each of its nodes. In session mode, each client has a connection of its own, up
 to the session mode number on [limits](limits).
+
+### How many clients may connect
+
+The clients row is the default: 25 for each database connection in the pool, up to 5,000. You can set
+your own number, from 20 up to 5,000 on a paid plan, or up to 500 on Free. A client connected to the
+pool holds no database connection until it starts a transaction, so many clients cost the pool memory,
+not your database. A client that connects past the number is refused.
+
+In the [dashboard](https://dashboard.snoutdata.com), the project's **Settings**, **Database access**,
+**Connection pooling**, **Clients connected at once**. From the CLI (0.29.0 and up):
+
+```sh
+snoutdata db pool clients 1500      # your own number
+snoutdata db pool clients default   # back to 25 per database connection
+```
+
+Changing it needs Full access or the owner. On a plain project it applies within a minute. A
+cluster's router restarts once to take it, and its clients connect again.
+
+Count every pool your services keep open, at the most instances you run, including a rolling deploy
+that adds instances for a while. Twenty instances with a pool of 50 each are 1,000 clients.
 
 ## Choose the mode
 

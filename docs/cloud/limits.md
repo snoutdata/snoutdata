@@ -25,7 +25,7 @@ Per project, unless the row says otherwise.
 | --- | --- | --- | --- |
 | Projects | 1 | 2 | 5 |
 | Storage | 500 MB | 5 GB | 10 GB |
-| Clients connected at once, through the [pool](connection-pooling) | 500 | 1,000 | 2,000 |
+| Clients connected at once, through the [pool](connection-pooling) (you can [change it](connection-pooling#how-many-clients-may-connect)) | 500 | 1,000 | 2,000 |
 | Database connections in the pool | 20 | 40 | 80 |
 | Connections in [session mode](connection-pooling#the-two-modes) | 50 | 100 | 200 |
 | API requests a minute | 600 | 3,000 | 6,000 |
