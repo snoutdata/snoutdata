@@ -13,6 +13,7 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 
 ## 2026-12-07
 
+- Access tokens now work for accounts that sign in with single sign-on.
 - You can set how many clients may connect to a project at once, from 20 up to 5,000 on a paid plan
   (500 on Free), on the dashboard's Connection pooling card or with `snoutdata db pool clients`. A
   client waiting in the pool holds no database connection, so this costs memory in the pool, not in
