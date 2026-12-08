@@ -11,6 +11,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-08
+
+- The assistant in Slack can now run read queries in a direct message, when your Ask-AI setting for that
+  project allows it.
+
 ## 2026-12-07
 
 - SnoutData in Slack: add the app to a workspace, connect your account, and ask the assistant about your
