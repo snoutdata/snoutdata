@@ -13,8 +13,8 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 
 ## 2026-12-08
 
-- The assistant in Slack can now run read queries in a direct message, when your Ask-AI setting for that
-  project allows it.
+- The assistant in Slack can run read queries in a direct message: she shows you each query on a card and
+  runs it when you allow it.
 
 ## 2026-12-07
 
