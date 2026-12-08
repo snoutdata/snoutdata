@@ -13,6 +13,10 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 
 ## 2026-12-07
 
+- SnoutData in Slack: add the app to a workspace, connect your account, and ask the assistant about your
+  projects in a channel or a direct message. `/snoutdata alerts <project ref>` sends a project's
+  alerts to a channel, and a mention in an alert's thread asks about it.
+  [Liby in Slack](./slack.md) shows each step.
 - The assistant can create a project for you, in the dashboard or in Slack, once you allow it.
 - Access tokens now work for accounts that sign in with single sign-on.
 - You can set how many clients may connect to a project at once, from 20 up to 5,000 on a paid plan
