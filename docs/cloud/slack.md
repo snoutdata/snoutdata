@@ -33,7 +33,7 @@ admin's approval for new apps, Slack sends them the request.
 Liby writes to you in a direct message, under **Apps** in Slack's side bar, saying what she does
 there.
 
-![Liby's welcome message in Slack](/img/slack/2-welcome.png)
+![The welcome message from Liby in Slack](/img/slack/2-welcome.png)
 
 ### 3. Connect your SnoutData account
 
