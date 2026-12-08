@@ -25,7 +25,7 @@ Measured with the default profiles on a 2-core Arm machine: about 170 MB of memo
 
 ```bash
 git clone https://github.com/snoutdata/snout-stack && cd snout-stack
-docker run --rm ghcr.io/snoutdata/snout-stack:0.1.14 init > .env
+docker run --rm ghcr.io/snoutdata/snout-stack:0.1.15 init > .env
 docker compose up -d --wait
 ```
 
@@ -33,6 +33,10 @@ docker compose up -d --wait
 is no example key anywhere: without `.env`, `docker compose up` stops and says which value is
 missing. Keep `.env` out of version control and back it up with your data: it holds the keys your
 clients were given.
+
+`--wait` returns once every service behind the gateway answers. To ask yourself, with no key:
+`curl http://localhost:8000/health` answers 200 and `"status":"ok"` when all are up, and 503 naming
+the ones that are down until then.
 
 The API is at `http://localhost:8000`, and the two keys are in `.env`:
 
