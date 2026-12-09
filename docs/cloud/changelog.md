@@ -11,6 +11,12 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-09
+
+- While a project's database is restarting or scaling, a new connection is refused with SQLSTATE `57P03`,
+  "the database cannot be reached right now: it may be restarting or scaling", detail
+  `LEPIS-HOME-UNREACHABLE`. Drivers and connection pools retry on it.
+
 ## 2026-12-08
 
 - The assistant in Slack can run read queries in a direct message: she shows you each query on a card and
