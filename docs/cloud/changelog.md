@@ -11,6 +11,13 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-11
+
+- Autoscaling: on the Scaling page, a project on Pro or Business, or with its own servers, sets when it adds
+  or removes instances and, with its own servers, its smallest and largest server size. It is on by default:
+  an instance is added after 10 minutes at 70 % CPU and removed after 6 hours under 25 %, within the plan's
+  limits.
+
 ## 2026-12-09
 
 - While a project's database is restarting or scaling, a new connection is refused with SQLSTATE `57P03`,
