@@ -40,7 +40,7 @@ Every restore replays to the end of what was kept, on every plan. What Pro adds 
 ## Two-zone writes
 
 On Pro and Business, a project has **two-zone writes** on unless you turn them off in the dashboard
-(the **Two-zone writes** switch on **Stack, Scaling**). Every write is then sent as it is made to a server of
+(the **Two-zone writes** switch on **Stack, Scaling, Database Autoscale**). Every write is then sent as it is made to a server of
 ours in **another availability zone** of the region, which holds the write-ahead log and nothing
 else, and a commit is confirmed only once that server has it on disk. It adds about a millisecond
 to each commit. A project that has just been made, or has just moved up to Pro, is protected this

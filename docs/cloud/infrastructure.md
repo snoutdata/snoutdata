@@ -11,8 +11,10 @@ Every project's **Overview** in the dashboard opens with the **Stack map**, a ma
 and, for a cluster, its router and every node; its copy in another zone when it has one; its backups;
 and the services it runs. Each zone it uses is a panel of its own, and beside the map (or under it,
 when there are several zones) a note for each zone says what runs there and how it is, in plain
-words. **Details** opens **Scaling** (first under Stack in a project's menu): the same map, with
-**Scale** and **Two-zone writes** in a panel beside it, and under it the full list of services.
+words. **Details** opens **Scaling** (first under Stack in a project's menu), in three tabs: **Where
+it runs**, the same map with the full list of services under it; **Instance Scale**, with **Scale** and
+autoscaling for your app's API; and **Database Autoscale**, with **Two-zone writes** and, for a
+dedicated project, its server size and the autoscaling of that size.
 Both only show, except Scale itself (below), which runs your app's API on more than one server.
 
 ## On the map
@@ -66,7 +68,7 @@ yours.
 
 ## Scale
 
-**Scale**, in the panel beside the map on **Scaling** (first under Stack in a project's menu), gives your app's API (auth, the data API and the router) more
+**Scale**, on the **Instance Scale** tab of **Scaling** (first under Stack in a project's menu), gives your app's API (auth, the data API and the router) more
 capacity: more instances of it take its calls. It is about the API in front of your database, not the
 database: your database stays on its own server, kept as its [durability](./durability) says, and
 functions, realtime and storage keep running beside it. Scale is capacity, not failover: keeping your
