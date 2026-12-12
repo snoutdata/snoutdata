@@ -135,6 +135,59 @@ snoutdata ai test
 Callers authenticate as a Bearer token or an `apikey` header, with the project's service key (an
 HS256 JWT with `role: service_role`) or, when Psyche has a database, one of its own keys (below).
 
+## Automatic embeddings
+
+Psyche can keep a vector column filled for you. Name a table's text column, its `vector(n)` or
+`halfvec(n)` column and one of the project's models, and every row whose vector is empty is embedded:
+the rows already there, new rows, and any row whose text changes, within seconds. You never call an
+embeddings API on the write path.
+
+```sql
+select psyche.embed_column(
+	'public.chat_qa_phrasing', 'phrasing', 'embedding',
+	model => 'cohere-multilingual',
+	input_type => 'search_document',
+	model_column => 'embedding_model'
+);
+```
+
+Run it as the table's owner (from the dashboard's SQL editor, `psql` or a migration). On the
+dashboard, **AI**, **Embeddings** does the same from a form and shows the statement before it runs.
+
+- **One model per column.** Vectors from two models never compare, so the column keeps the model it was
+  set up with: what that model is at its provider (`cohere.embed-multilingual-v3`, say) is recorded,
+  and the column stops with a message if the model name is later pointed at another one. To change
+  models, call `embed_column` again with `reembed => true`, which empties the column and embeds every
+  row again. **Embed your search queries with the same model**, through `POST /ai/v1/embeddings`; with
+  Cohere, send `"input_type": "search_query"` for them.
+- **Every batch is an ordinary call** through the project's gateway, up to 96 rows at a time: it is in
+  the request log, and it counts against the project's AI budgets. A SnoutData AI model (`snoutdata/…`)
+  counts against your plan's AI; a model on your own provider key is billed by that provider.
+- **A change of text clears the vector in the same statement**, so a row never keeps a vector of its old
+  text. A vector is written only if the row's text is still the text that was embedded. A row that sets
+  its own vector in the same statement keeps it.
+- **A row the model refuses** (too long, say) is set aside with the reason and tried again when its text
+  changes. Anything else (a budget, a rate limit, the provider) pauses the column and retries it,
+  waiting longer each time, up to ten minutes.
+- **What it needs:** a primary key on the table, a text column (`text`, `varchar`, `char`, `citext`;
+  to embed several, add a generated column that joins them), and a vector column of the model's size
+  (or pass `dimensions` for a model that can make shorter vectors). `model_column`, a text column, is
+  optional: it gets the model's id beside each vector.
+- **What it changes on your table:** two triggers, a partial index on the rows still to embed, and
+  `SELECT` on the key, text and vector columns and `UPDATE` on the vector (and model) column for
+  Psyche's own role, with a policy for each, so it works under row-level security. Nothing else.
+
+```sql
+select * from psyche.embed_status();      -- each column: model, rows to embed, set aside, last error
+select psyche.embed_retry('public.chat_qa_phrasing', 'embedding');  -- try the rows set aside again
+select psyche.unembed_column('public.chat_qa_phrasing', 'embedding'); -- stop; the vectors stay
+```
+
+The admin API lists the same (`GET /ai/v1/admin/embeddings`), pauses or resumes one column
+(`PATCH /ai/v1/admin/embeddings/<id>` with `{"enabled": false}`), tries its rows again
+(`POST /ai/v1/admin/embeddings/<id>/retry`) and lists the rows set aside
+(`GET /ai/v1/admin/embeddings/<id>/failures`).
+
 ## Run it yourself
 
 Build the image from the repository root and run it with a providers file:

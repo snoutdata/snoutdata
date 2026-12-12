@@ -11,6 +11,13 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-12
+
+- Automatic embeddings: on the AI page's new Embeddings tab, or with `psyche.embed_column` in SQL, name a
+  text column, a vector column and a model, and the project's AI gateway keeps the vectors filled as rows
+  are added and their text changes. Each column keeps one model, and the tab shows which, so search
+  queries can be embedded with the same one.
+
 ## 2026-12-11
 
 - Autoscaling: on the Scaling page, a project on Pro or Business, or with its own servers, sets when it adds
