@@ -210,6 +210,11 @@ snoutdata projects resume [--ref REF] [--no-wait]
 snoutdata projects delete [--ref REF] [--no-wait]
 snoutdata projects show   [--ref REF]
 snoutdata projects scale  [REF] [--instances N] [--yes]
+snoutdata projects autoscale [REF] [--on|--off] [--instances-min N] [--instances-max N]
+                             [--instances-up-cpu PCT] [--instances-up-minutes N]
+                             [--instances-down-cpu PCT] [--instances-down-hours N]
+                             [--size-up-minutes N] [--size-down-hours N] [--size-down-memory-pct PCT]
+                             [--reset KEY[,KEY]|all] [--yes]
 ```
 
 `pause`, `resume` and `delete` wait until the project is paused, ready or gone, printing each
@@ -222,6 +227,14 @@ script, CI) it is required. Without `--instances` it says how many the project r
 plan allows. A refusal is printed as the control plane gives it, with the exit code of its kind (over
 the plan: quota; not open to the account yet: forbidden; no room in the region: no capacity). Your
 database is not copied by this ([Scale](../cloud/infrastructure#scale)).
+
+`autoscale` (CLI 0.30.0 or newer) is the Scaling page's autoscale settings, for a project on Pro or
+Business or with its own servers. Without a flag it prints the policy: on or off, the range of
+instances, and when an instance is added or removed and, with its own servers, when the server
+size goes up or down, each marked as the default or yours. A flag changes one setting; `--reset`
+puts the settings it names (a flag's name, a comma list, or `all`) back to the default. A change is
+printed against the policy as it stands and asked for; `--yes` applies it without asking, and is
+required where nothing can ask. The smallest and largest server size are set on the Scaling page.
 
 `show` is one project whole: its state, the Postgres version it runs, which products are on, the
 names of its functions and function secrets, and its custom domains. Never a password or a key.
