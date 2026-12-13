@@ -34,8 +34,8 @@ Add SnoutData to your chat app with the address of SnoutData's MCP server:
 https://mcp.snoutdata.com/mcp
 ```
 
-Where to add it in each app is just below. In ChatGPT there is nothing to paste: SnoutData is in
-its plugin directory.
+Where to add it in each app is just below. In ChatGPT and Claude there is nothing to paste:
+SnoutData is in ChatGPT's plugin directory and Claude's connector directory.
 
 </Step>
 
@@ -73,9 +73,11 @@ SnoutData is in ChatGPT's plugin directory:
 
 <TabItem value="claude" label="Claude">
 
-1. Open **Settings**, then **Customize**, then **Connectors**.
-2. Choose **Add**, then **Add custom connector**.
-3. Paste `https://mcp.snoutdata.com/mcp` as its address.
+SnoutData is in Claude's connector directory:
+
+1. Open [SnoutData in Claude](https://claude.ai/directory/connectors/snoutdata), or open
+   **Settings**, then **Customize**, then **Connectors** and search for SnoutData.
+2. Choose **Connect** and sign in with your SnoutData account.
 
 </TabItem>
 

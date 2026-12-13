@@ -11,6 +11,13 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 `@snoutdata/client`. Newest first. Studio, the desktop app, has
 [its own changelog](../changelog).
 
+## 2026-12-13
+
+- **SnoutData is in Claude's connector directory.** Open
+  [SnoutData in Claude](https://claude.ai/directory/connectors/snoutdata) or search for it under
+  Connectors, choose Connect and sign in with your SnoutData account. Other MCP apps connect with the
+  address `https://mcp.snoutdata.com/mcp`. [How to connect](./chat-apps.md).
+
 ## 2026-12-12
 
 - Automatic embeddings: on the AI page's new Embeddings tab, or with `psyche.embed_column` in SQL, name a
