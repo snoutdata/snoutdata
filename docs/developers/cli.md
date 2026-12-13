@@ -363,7 +363,9 @@ snoutdata ai test
 
 Leave out both prices to take the shipped catalogue's; a model nothing prices is refused to signed-in
 users. `keys create` prints a key for a server once (only its hash is kept); it is the OpenAI API key,
-with the project's `/ai/v1` address as the base URL. `budgets set project` and `budgets set users` set
+with the project's `/ai/v1` address as the base URL. With `--env` (CLI 0.30.0 or newer) it prints
+`OPENAI_BASE_URL`, `OPENAI_API_KEY` and, for a key limited to one model, `OPENAI_MODEL` as `.env` lines;
+`--copy` puts the key, or those lines, on the clipboard instead of printing it. `budgets set project` and `budgets set users` set
 the two hard budgets a browser call needs (`--soft` only warns), and change the one already there
 for that period rather than adding another. `routes set` (CLI 0.18.1 or newer) makes a name that
 stands for several models, tried in the order given (or the cheapest first with `--sort price`, or

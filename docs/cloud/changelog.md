@@ -13,6 +13,9 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 
 ## 2026-12-13
 
+- Adding a model ends on what your app needs: the base URL, the model's name and a key for just that
+  model, shown once. Bedrock embedding models added by the guide now serve `/embeddings`.
+  `snoutdata ai keys create` takes `--env` and `--copy`.
 - **SnoutData is in Claude's connector directory.** Open
   [SnoutData in Claude](https://claude.ai/directory/connectors/snoutdata) or search for it under
   Connectors, choose Connect and sign in with your SnoutData account. Other MCP apps connect with the
