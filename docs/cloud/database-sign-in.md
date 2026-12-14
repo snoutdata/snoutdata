@@ -2,13 +2,13 @@
 id: database-sign-in
 title: Sign in to the database as yourself
 sidebar_label: Database sign-in
-description: On a project on Postgres 18 or newer, the people who work on it open the database itself with their own SnoutData account and a browser approval, instead of the project password. Who can give access, the two levels, how to connect with psql 18, and the limits.
+description: On a project on Postgres 18 or newer, the people who work on it open the database itself with their own SnoutData account and a browser approval, instead of the project password. Who can give access, the two levels, how to connect with psql 18 or newer, and the limits.
 ---
 
 # Sign in to the database as yourself
 
 On a project on Postgres 18 or newer, the people who work on it can open the **database itself**
-(psql, a migration script, anything built on libpq 18) with their own SnoutData account instead of the
+(psql, a migration script, anything built on libpq 18 or newer) with their own SnoutData account instead of the
 project password. Nobody hands a password around, a sign-in lasts at most an hour, taking someone's
 access away takes a click and a confirmation, and the database records who connected.
 
@@ -71,14 +71,14 @@ psql keeps no token, so every new connection asks again.
 
 ### What you need
 
-**psql 18 with OAuth support.** On Debian and Ubuntu, from the
+**psql 18 or newer, with OAuth support.** On Debian and Ubuntu, from the
 [PostgreSQL apt repository](https://www.postgresql.org/download/linux/debian/):
 
 ```
 sudo apt install postgresql-client-18 libpq-oauth
 ```
 
-Without `libpq-oauth`, psql 18 says it does not support OAuth; that is the missing package, not
+Without `libpq-oauth`, psql says it does not support OAuth; that is the missing package, not
 your access. We have not checked other platforms' installers yet.
 
 Keep `oauth_issuer` and `oauth_client_id` exactly as printed: libpq refuses without them, and
@@ -109,7 +109,7 @@ What you wait for is the approval in your browser.
 
 - **Postgres 18 or newer.** A project made on Postgres 17 keeps working exactly as it does:
   connect to it with its password, as before.
-- **libpq 18 programs only, for now.** psql 18, and libraries on libpq 18 built with OAuth support
+- **libpq 18 or newer only, for now.** psql 18 or newer, and libraries on libpq 18 or newer built with OAuth support
   such as psycopg. node-postgres, JDBC, most BI tools and SnoutData Studio cannot do this sign-in
   yet; connect them with the project password.
 - **A token cannot be recalled.** See [Take access away](#take-access-away): no new token from the

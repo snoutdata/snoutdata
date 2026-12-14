@@ -116,11 +116,11 @@ run the matching image.
 
 Postgres 18 can authenticate a database login with an OAuth token instead of a password. On a
 SnoutData Cloud project on Postgres 18 or newer, the people who work on it use that to open the
-database itself with their own SnoutData account: psql 18 prints a code, they approve it in the browser, and the
+database itself with their own SnoutData account: psql (18 or newer) prints a code, they approve it in the browser, and the
 database checks the token and lets them in as their own role. No shared password, a sign-in lasts
 at most an hour, and taking someone's access away is one click.
 [Sign in to the database as yourself](/cloud/database-sign-in) has the whole of it: who can give
-access, the two levels, the connection string, and the limits (psql 18 and other libpq 18 programs
+access, the two levels, the connection string, and the limits (psql and other programs on libpq 18 or newer
 only, for now).
 
 A project made on 17 keeps working exactly as it does, with its password. A self-hosted stack or a
