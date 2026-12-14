@@ -96,15 +96,16 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 ## 2026-11-22
 
 - **Notice: every project runs Postgres 19.** Projects made before 2026-11-21 were upgraded in place,
-  with their data, statistics and backups.
+  with their data, statistics and backups, using the upgrade path we tested on beta 3 and beta 4.
 - Project alert emails use the same layout as the rest of our mail.
 - Self-hosted: the stack's metadata store runs Postgres 19 on the `metadata-data-19` volume; the
   `metadata-data-18` volume is left for you to remove.
 
 ## 2026-11-21
 
-- **New projects run Postgres 19.0**, with data checksums on: `REPACK`,
-  `INSERT ... ON CONFLICT DO SELECT`, `IGNORE NULLS`, `COPY ... (FORMAT json)`.
+- **New projects run Postgres 19.0**, after four weeks of testing on Postgres 19 beta 3 and beta 4.
+  Data checksums are on. New: `REPACK`, `INSERT ... ON CONFLICT DO SELECT`, `IGNORE NULLS`,
+  `COPY ... (FORMAT json)`.
 - Self-hosted: the database image is `ghcr.io/snoutdata/snoutpod-postgres:19`, amd64 and arm64.
 
 ## 2026-11-19
