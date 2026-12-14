@@ -16,6 +16,9 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 ## 2026-12-13
 
+- **Tables and SQL** is one page in the dashboard: your tables on the left, and tabs for tables and
+  queries. The editor completes table and column names, runs the statement under the cursor, shows
+  a plan with Explain, keeps a history, and downloads results as CSV or JSON.
 - Adding a model ends on what your app needs: the base URL, the model's name and a key for just that
   model, shown once. Bedrock embedding models added by the guide now serve `/embeddings`.
   `snoutdata ai keys create` takes `--env` and `--copy`.
