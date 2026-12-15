@@ -1,0 +1,14 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "snoutdata",
+	"version": "1.0.0",
+	"description": "Work on a SnoutData backend from Copilot: read a project's schema, write Postgres tables with row-level security, run read-only queries, set up auth, and deploy and call TypeScript functions. Uses SnoutData's remote MCP server, signed in with your own SnoutData account.",
+	"author": {
+		"name": "SnoutData",
+		"url": "https://snoutdata.com"
+	},
+	"homepage": "https://docs.snoutdata.com/cloud/chat-apps",
+	"repository": "https://github.com/snoutdata/snoutdata",
+	"license": "MIT",
+	"keywords": ["postgres", "database", "backend", "row-level-security", "serverless-functions", "mcp"]
+}
