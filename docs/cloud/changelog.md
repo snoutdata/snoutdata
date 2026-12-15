@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-15
+
+- SnoutData works in GitHub Copilot Chat in VS Code: add `https://mcp.snoutdata.com/mcp` as an MCP
+  server and sign in with your SnoutData account.
+
 ## 2026-12-13
 
 - **Tables and SQL** is one page in the dashboard: your tables on the left, and tabs for tables and
