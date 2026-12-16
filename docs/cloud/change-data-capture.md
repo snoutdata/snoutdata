@@ -89,8 +89,12 @@ for 15 minutes. `snoutdata db cdc` and the dashboard card show what each slot ho
 
 ## When the project moves
 
-- **A move to another server, or a change of size:** the client is disconnected for a few seconds,
-  connects again and reads on from its last confirmed position.
+- **A change of size:** the slots move with the project, also when their client is stopped. A client that
+  is connected is disconnected for a few seconds, connects again and reads on from its last confirmed
+  position. The change never goes ahead without a slot. If one cannot be moved, the project stays at its
+  size, and we email you why. The dashboard and `snoutdata db cdc` say it too.
+- **A smaller size** is refused when its servers cannot hold the database, or the change log a slot
+  holds. Start that slot's client so that it catches up, or turn change data capture off.
 - **A failover to the replica:** the same, once the replica has taken over. That can take several minutes
   when a whole server is lost.
 - **A restore from a backup:** the slots are not in it. Let the client take a new snapshot.
@@ -102,4 +106,4 @@ Debezium's events carry the position (`source.lsn`) to tell them apart.
 
 **Turn off**, or `snoutdata db cdc disable`. The login goes and its client is disconnected. The slots
 stay, so turning it back on carries on where the client was, and they go on holding change log up to the
-limit. `--drop-slots` removes them too; a client that comes back then starts with a new snapshot.
+limit. While it is off, a change of size or a failover does not keep them. `--drop-slots` removes them too; a client that comes back then starts with a new snapshot.
