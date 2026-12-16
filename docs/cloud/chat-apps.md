@@ -81,6 +81,31 @@ SnoutData is in Claude's connector directory:
 
 </TabItem>
 
+<TabItem value="copilot" label="GitHub Copilot">
+
+In VS Code:
+
+1. Open the Command Palette and run **MCP: Add Server**.
+2. Choose **HTTP**, enter `https://mcp.snoutdata.com/mcp`, and name the server `snoutdata`.
+3. Choose where to save it: **Global** for all your workspaces, or only the one that is open.
+4. When the SnoutData page opens in your browser, sign in, choose the projects Copilot can reach,
+   then choose **Allow**.
+5. In Copilot Chat, ask: "What tables are in my project, and which have row-level security?"
+
+In Copilot CLI:
+
+1. Run this once in a terminal:
+
+   ```bash
+   copilot mcp add --transport http snoutdata https://mcp.snoutdata.com/mcp
+   ```
+
+2. Start `copilot` and run `/mcp auth snoutdata`. When the SnoutData page opens in your browser,
+   sign in, choose the projects Copilot can reach, then choose **Allow**.
+3. Ask: "List my SnoutData projects."
+
+</TabItem>
+
 <TabItem value="claude-code" label="Claude Code">
 
 Run this once in a terminal:
