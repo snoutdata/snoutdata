@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-18
+
+- Fixed: a new connection made while a project's database switches to its replica now waits for the
+  new primary instead of being refused.
+
 ## 2026-12-16
 
 - SnoutData works in GitHub Copilot CLI: add it with
