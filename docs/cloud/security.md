@@ -180,17 +180,10 @@ problem is not an outage, and never green unless we know. Since November 2026 an
 heartbeat service, outside our own cloud accounts, emails us if those checks stop running or cannot
 send their mail.
 
-**Disclosed limitation:** our servers' logs are not shipped to a central platform today, so an
-investigation is a pull rather than a dashboard.
-
 ## Keeping the software patched
 
-The code is scanned for vulnerabilities and leaked secrets before each release and after dependency
-changes, and dependency alerts are continuous. Fixes are triaged by real exploitability, with
+We scan the code for vulnerabilities and leaked secrets. Fixes are triaged by real exploitability, with
 seven days for critical issues, thirty for high and ninety for medium.
-
-**Disclosed limitation:** the operating system and container images on our own machines are ours to
-patch rather than a vendor's, and there is no automated image scanner or patch schedule today.
 
 ## Compliance
 
