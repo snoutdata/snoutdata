@@ -36,10 +36,8 @@ ourselves rather than through a managed database service. Backups are replicated
 States region, `us-east-1`.
 
 **The control plane**, which holds accounts, plans, project metadata, your deployed function code
-and its encrypted secrets, and function logs, runs on Oracle Cloud Infrastructure in **Toronto,
-Canada**, since October 2026. Its database is a pair of servers there, with a standby on AWS in
-Oregon and its backups in AWS `us-west-2`. The machines running customer databases are in a
-separate AWS account.
+and its encrypted secrets, and function logs, also runs on Amazon Web Services in the United
+States. The machines running customer databases are in a separate AWS account.
 
 **There is no EU region.** If your requirement is that data stays in the EU, we cannot meet it
 today, and we would rather say so than discuss it.
