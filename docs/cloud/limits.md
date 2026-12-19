@@ -41,6 +41,8 @@ Per project, unless the row says otherwise.
 | Memory per function worker | 128 MB | 256 MB | 512 MB |
 | Workers per function | 2 | 4 | 8 |
 | Seconds per function invocation | 10 | 30 | 55 |
+| [Routines](routines) that are on | no | 5 | 20 |
+| Runs of one routine, at most | no | every 15 minutes | every 5 minutes |
 
 **The [data API](/stack/data-api) (REST and GraphQL), auth, storage, realtime, Snout Functions and
 [push notifications](/stack/push) are on every plan, including free.** Two parts of them are on the

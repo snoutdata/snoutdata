@@ -33,6 +33,7 @@ Changes go through a card first:
 - turn on a product, change sign-in addresses, set a secret;
 - run or restart a container;
 - add or check a domain;
+- make or change a [routine](./routines.md): something looked up on a schedule and emailed to you;
 - create a project.
 
 ## Changes ask first
