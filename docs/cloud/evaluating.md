@@ -51,8 +51,8 @@ machine. The project password is stored encrypted under a key held apart from th
 
 ## Compliance
 
-SnoutData is **not** SOC 2 certified. The control set is designed to the Trust Services Criteria,
-with no Type II audit performed. A security overview mapped to those criteria, a subprocessor list
+SnoutData is **not** SOC 2 certified. The control set is designed to the SOC 2 Trust Services
+Criteria. No independent auditor has examined it yet, so we have neither a Type I nor a Type II report. A security overview mapped to those criteria, a subprocessor list
 and a data processing agreement are available on request from security@snoutdata.com.
 
 ## What does it cost, and what are the limits?

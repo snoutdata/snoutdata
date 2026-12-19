@@ -215,6 +215,7 @@ snoutdata projects autoscale [REF] [--on|--off] [--instances-min N] [--instances
                              [--instances-down-cpu PCT] [--instances-down-hours N]
                              [--size-up-minutes N] [--size-down-hours N] [--size-down-memory-pct PCT]
                              [--reset KEY[,KEY]|all] [--yes]
+snoutdata projects host-metis [REF] [--on|--off] [--yes]
 ```
 
 `pause`, `resume` and `delete` wait until the project is paused, ready or gone, printing each
@@ -235,6 +236,11 @@ size goes up or down, each marked as the default or yours. A flag changes one se
 puts the settings it names (a flag's name, a comma list, or `all`) back to the default. A change is
 printed against the policy as it stands and asked for; `--yes` applies it without asking, and is
 required where nothing can ask. The smallest and largest server size are set on the Scaling page.
+
+`host-metis` (CLI 0.31.0 or newer) is the Host Metis switch on the Scaling page, for a project with its
+own servers: Metis runs on your own servers, so your project repairs itself without waiting for
+SnoutData. It needs 3 instances. Without a flag it prints whether it is on and, while it is off, each
+check. `--on` and `--off` print what will happen and ask; `--yes` applies it without asking.
 
 `show` is one project whole: its state, the Postgres version it runs, which products are on, the
 names of its functions and function secrets, and its custom domains. Never a password or a key.

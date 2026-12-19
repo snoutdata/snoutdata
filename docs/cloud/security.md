@@ -187,8 +187,8 @@ seven days for critical issues, thirty for high and ninety for medium.
 
 ## Compliance
 
-**SnoutData is not SOC 2 certified.** The control set is *designed* to the SOC 2 Trust Services
-Criteria, which is a Type I design; no independent Type II audit has been performed.
+**SnoutData is not SOC 2 certified.** The control set is designed to the SOC 2 Trust Services
+Criteria. No independent auditor has examined it yet, so we have neither a Type I nor a Type II report.
 
 What exists, and what we will send you:
 
