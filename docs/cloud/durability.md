@@ -20,7 +20,7 @@ on this page was measured on the live system.
 | **Retention** | 7 days on Free and Plus, 14 on Pro, and never fewer than two full backups. |
 | **Point-in-time restore** | Pro: any moment in the last 7 days, into a new project. |
 | **Restore-tested** | Every project's backup is restored and checked at least once a week. |
-| **Object Lock** | Every backup version is locked against deletion for 7 days, including by us. |
+| **Object Lock** | Every backup version is locked against deletion for 7 days. |
 | **Second region** | Every backup is replicated to `us-east-1`, and restoring from that copy has been drilled. |
 
 ## How backups work
@@ -94,8 +94,8 @@ before anyone needs it.
 ## Object Lock
 
 Every version in the backup store is protected by the object store's own retention lock for seven
-days. Within that window nothing can delete a backup: not a bug, not a mistaken command, and not an
-operator of ours. The lock has been on since 2026-09-05.
+days. Within that window neither a bug nor a mistaken command can delete a backup. The lock has been on
+since 2026-09-05.
 
 ## Point-in-time restore
 
