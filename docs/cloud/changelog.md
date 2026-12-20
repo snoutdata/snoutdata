@@ -14,6 +14,14 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-20
+
+- **Routines can act.** A prompt can now call your project's Functions, for example to post to a chat, and
+  read websites. You choose which ones for each routine. Routines are now in the menu below AI. If yours were
+  set up before, choose **Update** on the page. [How it works](./routines.md).
+- The AI model for Routines is chosen from the same list as in Ask: SnoutData AI's models, which use your
+  balance, and your project's own.
+
 ## 2026-12-19
 
 - **Routines.** Tell Liby what you want to know and when, such as "every day at 6 pm, send me how many
