@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-21
+
+- **SnoutData Cloud is listed on the CSA STAR Registry** at Level 1. Our self-assessment on the Cloud
+  Security Alliance's CAIQ v4.1 is public there to download: [the listing](https://cloudsecurityalliance.org/star/registry/snoutdata-inc/services/snoutdata-cloud). [Security](./security.md).
+
 ## 2026-12-20
 
 - **Routines can act.** A prompt can now call your project's Functions, for example to post to a chat, and

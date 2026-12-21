@@ -195,9 +195,10 @@ What exists, and what we will send you:
 - A **security overview mapped to the SOC 2 criteria**, covering each control and the residual
   risk it leaves. Ask and we will send it, under NDA where you need one.
 - A **data processing agreement** with its subprocessor list, ready to sign.
-- A **CSA CAIQ v4.1** (the Cloud Security Alliance's standard questionnaire, all 283 questions),
-  being brought up to date for a public CSA STAR Level 1 listing. Ask and we will tell you where it
-  stands. If your team uses a different questionnaire, we will fill that in too.
+- A **CSA STAR Level 1 listing.** SnoutData Cloud is on the
+  [CSA STAR Registry](https://cloudsecurityalliance.org/star/registry/snoutdata-inc/services/snoutdata-cloud) since 2026-12-21, with our self-assessment on the CSA CAIQ v4.1 (the
+  Cloud Security Alliance's standard questionnaire, all 283 questions) published there for anyone to
+  download. If your team uses a different questionnaire, we will fill that in too.
 
 If your organization requires a formal attestation report, get in touch and we will scope it
 rather than pretend we have one.
