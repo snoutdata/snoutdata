@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-23
+
+- The CLI can manage change streams: turn them on, add, pause and resume a destination, and print the
+  trust policy an Amazon SQS role needs. Change streams are open to selected projects for now.
+
 ## 2026-12-21
 
 - **SnoutData Cloud is listed on the CSA STAR Registry** at Level 1. Our self-assessment on the Cloud
