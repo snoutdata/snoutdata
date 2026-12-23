@@ -16,6 +16,8 @@ project. The source is [snoutdata/snout-stack](https://github.com/snoutdata/snou
 Your application talks to it exactly as it talks to a hosted project: the same paths, the same two
 keys, the same client code. Only the URL changes.
 
+We believe you should have the freedom to run it yourself. Whether you choose SnoutData Cloud or prefer to keep everything on your own infrastructure, that choice should always be yours.
+
 ## Start it
 
 You need Docker with the Compose plugin (2.24 or later), on Linux, macOS or Windows, Intel or Arm.

@@ -105,6 +105,18 @@ assistant's butterfly, ship in the official build at no charge and are not in th
   </tr>
 </table>
 
+## Why we're open source
+
+If you're trusting us with your data, we think it's only fair that you can see what happens to it.
+
+We publish the source code behind our stack so you can look under the hood, understand the decisions we've made and hold us accountable for what we say.
+
+We also believe you should have the freedom to run it yourself. Whether you choose SnoutData Cloud or prefer to keep everything on your own infrastructure, that choice should always be yours.
+
+Like many developers, we've spent much of our careers building things with open-source software. A good part of what we've built at SnoutData wouldn't exist without it. We'd like to give others the same opportunity to build something of their own with our work.
+
+If you find SnoutData useful, a [star](https://github.com/snoutdata/snoutdata) helps others discover it. Feedback, ideas and contributions are always welcome.
+
 ## Repositories
 
 | Repository | What it is |
