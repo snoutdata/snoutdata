@@ -14,12 +14,15 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-24
+
+- Change streams now email you before a destination loses changes. If one is too slow, away or paused, you
+  hear about two days before the changes it has not received are deleted, and its row shows the time left.
+
 ## 2026-12-23
 
 - The CLI can manage change streams: turn them on, add, pause and resume a destination, and print the
   trust policy an Amazon SQS role needs. Change streams are in early access.
-- Change streams now email you before a destination loses changes. If one is too slow, away or paused, you
-  hear about two days before the changes it has not received are deleted, and its row shows the time left.
 
 ## 2026-12-21
 

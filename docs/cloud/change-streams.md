@@ -45,6 +45,9 @@ the same card, or `snoutdata pheme tables public.orders,public.items`.
 **Give each table a primary key.** A change carries its row's key, and a destination recognises the row
 by it.
 
+One row can be up to 16 MB of text, or 8 MB of binary data (bytea). A larger one stops the stream, and the
+stream says which table it is in.
+
 ## What a change looks like
 
 One JSON object per row change, the same for every destination:
