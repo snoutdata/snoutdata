@@ -394,6 +394,10 @@ cooling down after repeated failures last; call it as you would a model. `test` 
 completion through the project's own address as an app would, prints the reply, and revokes the key.
 Everything goes through your sign-in; the project's server key never leaves the control plane.
 
+### `pheme`
+
+`snoutdata pheme`: change streams. See [Change streams](../cloud/change-streams.md).
+
 ### `auth anonymous`
 
 ```

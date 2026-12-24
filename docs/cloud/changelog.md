@@ -17,7 +17,7 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 ## 2026-12-23
 
 - The CLI can manage change streams: turn them on, add, pause and resume a destination, and print the
-  trust policy an Amazon SQS role needs. Change streams are open to selected projects for now.
+  trust policy an Amazon SQS role needs. Change streams are in early access.
 
 ## 2026-12-21
 
