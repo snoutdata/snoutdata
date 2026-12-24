@@ -141,6 +141,7 @@ If you find SnoutData useful, a [star](https://github.com/snoutdata/snoutdata) h
 | [snoutdata/snout-lepis](https://github.com/snoutdata/snout-lepis) | Distributed Postgres across plain Postgres nodes, behind a wire-protocol router |
 | [snoutdata/snout-psyche](https://github.com/snoutdata/snout-psyche) | The AI gateway for the whole stack: your own provider keys, with usage in your own Postgres |
 | [snoutdata/snout-metis](https://github.com/snoutdata/snout-metis) | Placement and routing for the stack's services: which copies run on which hosts, and the table every router balances from |
+| [snoutdata/snout-pheme](https://github.com/snoutdata/snout-pheme) | Sends every change in your database to SQS, RabbitMQ, a webhook or another database |
 | [snoutdata/apt](https://github.com/snoutdata/apt) | The signed Debian/Ubuntu apt repository |
 
 ## License
