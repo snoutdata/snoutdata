@@ -107,7 +107,7 @@ warning to stderr, and `projects list` shows `read-only` instead of `ready`.
 
 A database can also go read-only while it is well under its own limit: when the server it runs on has
 less than 10% of its disk free. Reading keeps working, nothing is deleted, and writing comes back on
-its own once more than 20% is free. The dashboard and `snoutdata usage` say which of the two it is.
+its own once more than 20% is free. The dashboard says which of the two it is.
 
 - **On shared servers** that is on us: we have been alerted and will make room. You don't need to do
   anything.
