@@ -18,6 +18,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 - Change streams now email you before a destination loses changes. If one is too slow, away or paused, you
   hear about two days before the changes it has not received are deleted, and its row shows the time left.
+- Fixed: a project on its own server can be restored to an earlier moment. A project spread over more than
+  one server cannot be restored this way yet.
 
 ## 2026-12-23
 
