@@ -22,6 +22,9 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   end right away with an error that drivers recognize, so your app can reconnect.
 - Fixed: asyncpg, psycopg's pipeline mode and pgx work as they do on Postgres itself on projects with
   dedicated servers, also after an error in a transaction.
+- Fixed: when a project is read-only because its server is low on disk, the dashboard says so. On shared
+  servers there is nothing for you to do; on your own servers it says
+  [how to make room](./limits.md#when-the-servers-disk-is-nearly-full).
 
 ## 2026-12-24
 
