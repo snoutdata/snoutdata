@@ -103,6 +103,31 @@ warns from 80%, says plainly what happens at 100%, and gives the growth over the
 day the limit is reached at that rate. `snoutdata db url` prints a
 warning to stderr, and `projects list` shows `read-only` instead of `ready`.
 
+## When the server's disk is nearly full
+
+A database can also go read-only while it is well under its own limit: when the server it runs on has
+less than 10% of its disk free. Reading keeps working, nothing is deleted, and writing comes back on
+its own once more than 20% is free. The dashboard and `snoutdata usage` say which of the two it is.
+
+- **On shared servers** that is on us: we have been alerted and will make room. You don't need to do
+  anything.
+- **On dedicated servers** your own data fills the disk. Delete data you don't need, or choose a
+  larger server size under **Stack, Scaling, Database Autoscale**, or ask us for larger disks.
+
+### Making room while a database is read-only
+
+Ask for a transaction that may write. This works at the storage limit too:
+
+```sql
+begin read write;
+truncate public.old_events;
+commit;
+```
+
+`truncate` and `drop table` give the space back at once. After a `delete` the table keeps the space for
+its next rows, so the database is no smaller until `vacuum full` has run on it. That locks the table
+while it runs, and needs free disk for a copy of the rows that are left.
+
 ## Getting more storage
 
 - **Move to a bigger plan.** Plus holds 5 GB a project, Pro 10 GB and Business 20 GB.
