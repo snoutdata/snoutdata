@@ -18,6 +18,10 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 - Fixed: a project on its own server can be restored to an earlier moment. A project spread over more than
   one server cannot be restored this way yet.
+- Fixed: on projects with dedicated servers, when the database switches to its replica, open connections
+  end right away with an error that drivers recognize, so your app can reconnect.
+- Fixed: asyncpg, psycopg's pipeline mode and pgx work as they do on Postgres itself on projects with
+  dedicated servers, also after an error in a transaction.
 
 ## 2026-12-24
 
