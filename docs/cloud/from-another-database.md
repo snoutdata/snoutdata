@@ -19,8 +19,8 @@ Use it to:
 - **Keep both side by side.** The old database stays the one your app writes to, and your project has the same rows
   for reports, search or a new app.
 
-Changes go one way, from the other database into your project. The other database can be
-[MySQL](#mysql) today: MySQL 8.0 or Aurora MySQL 3.
+Changes go one way, from the other database into your project. It reads
+[MySQL](#mysql) today, Amazon Aurora included.
 
 ## Two ways to run it
 
@@ -53,7 +53,6 @@ Pheme copies rows, not table definitions, so the tables have to be there first.
   [Switch your app over](#switch-your-app-over)). When you run it, they can be there from the start, and the tables they
   join have to be empty.
 - **Triggers** on these tables run for every row Pheme writes. Leave out the ones that should not.
-- **Tables split over several servers** cannot be written to by Pheme.
 
 While Pheme runs, let nothing else write to these tables. It does not look at rows changed in your project.
 
@@ -114,8 +113,8 @@ echo '{"username":"pheme_copy","password":"<password>"}' | snoutdata pheme conne
   copy.
 
 **In the dashboard:** **Change streams** under **Stack**, then **Connectors** and **Add connector**. Add a **MySQL
-source**, and fill in **Tables**. Then add **Into this project**. The dashboard has no field for `schema_map`, so the tables are
-in a schema with the database's own name, or you use the CLI for this step.
+source**, and fill in **Tables**. Then add **Into this project**. The rows go to a schema with the
+database's own name. For another schema, use the CLI for this step, with `schema_map`.
 
 It starts within a minute.
 
@@ -313,8 +312,8 @@ To remove it at the end: `drop user 'pheme'@'%';`
 MySQL needs a certificate made for the name you give as `host`. The one MySQL makes for itself when it is installed
 names no host, so it is refused.
 
-- **We run it:** the certificate has to come from a public authority.
-- **You run it:** any authority, with its certificate as `ca_file`.
+- **We run it:** a certificate from a public authority.
+- **You run it:** one from any authority, with that authority's certificate as `ca_file`.
 - **Aurora and Amazon RDS** use Amazon's own authority, so run Pheme yourself, with this file as `ca_file`:
   `https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem`.
 
@@ -343,9 +342,8 @@ Types that go well together:
 When a parent row is deleted or its key changes, MySQL can change the child rows by itself: `ON DELETE CASCADE` or
 `SET NULL`, and the same with `ON UPDATE`. It does not write those changes to the binlog, so Pheme cannot see them.
 
-**When we run it,** a table with such a key is refused. Make the key `RESTRICT`, leave the table out, or run Pheme yourself.
-
-**When you run it,** your project makes the same changes, so its tables need **the same keys with the same rules**:
+**Run Pheme yourself for tables with such keys.** Your project then makes the same changes, so its tables need **the same keys
+with the same rules**:
 
 - Pheme compares the two sides when it starts. If a key is missing or has another rule, it copies nothing and prints the
   statement to run.
@@ -353,8 +351,8 @@ When a parent row is deleted or its key changes, MySQL can change the child rows
 - Tables joined by foreign keys have to be empty before the first copy. If one has rows, Pheme changes nothing and says so.
 - Write nothing into these tables until you see `first copy done`. They are copied as one: if Pheme stops before all of
   them are copied, it empties them and copies them again.
-- A key that points to its own table: with a cascading one, the table cannot be copied yet. A plain one, or keys that go
-  round in a circle, you add in your project after the first copy.
+- A plain key that points to its own table, or keys that go round in a circle: add them in your project after the first
+  copy. Leave out a table whose cascading key points to itself.
 - Do not delete parents, or change their keys, with `foreign_key_checks = 0`. Pheme stops when it sees that.
 
 ## What stops it, and what to do
@@ -374,14 +372,21 @@ Pheme never skips a change. When it cannot be sure of one, it stops and says why
 **`ALTER TABLE`:** make the same change in your project. Add a new column in your project first. Until it is there, Pheme waits
 and nothing is lost. Let it catch up before you alter the same table again.
 
-## Limits
+## Good to know
 
-- **Table definitions are not copied.** Neither are indexes, views, functions, users and counters.
-- **It copies into plain tables,** not into tables split over several servers.
-- **Tables are chosen at the start.** To add one later, start another copy for it, or make a new first copy.
-- **One row:** up to 16 MB when we run it. When you run it, up to a sixth of the memory you give the container, so about 170 MB
-  with 1 GB. Without a memory limit there is none.
+- **You make the tables, Pheme brings the rows.** Indexes, views, functions, users and counters are yours to set: see step 1
+  and [Switch your app over](#switch-your-app-over).
+- **A table more, later:** start another copy for it, or make a new first copy.
+- **Let only Pheme write to these tables** while it runs. The next change to a row in the other database writes over what
+  you changed in it.
+- **Large rows:** up to 16 MB when we run it. When you run it, up to a sixth of the memory you give the container, so about
+  170 MB with 1 GB.
 - **A large transaction** appears in your project all at once when you run it. When we run it, one with more changes than
   the batch size appears in parts.
-- **Changes you make in your project** are not noticed, and the next change to the same row in the other database
-  writes over them.
+
+## Coming soon
+
+We are working on these now:
+
+- **Aurora and Amazon RDS when we run it,** and certificates from an authority of your own.
+- **The schema as a field in the dashboard,** next to the tables you name.
