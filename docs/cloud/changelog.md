@@ -25,6 +25,10 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 - Fixed: when a project is read-only because its server is low on disk, the dashboard says so. On shared
   servers there is nothing for you to do; on your own servers it says
   [how to make room](./limits.md#when-the-servers-disk-is-nearly-full).
+- **Bring another database into your project**, step by step: copy the tables you name, then follow every change, so
+  you can move without stopping your app, or keep both. We run it, or you run it inside your own private network. It
+  reads MySQL today, Amazon Aurora included. See
+  [From another database into your project](from-another-database.md).
 
 ## 2026-12-24
 
