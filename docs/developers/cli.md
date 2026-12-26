@@ -396,7 +396,8 @@ Everything goes through your sign-in; the project's server key never leaves the 
 
 ### `pheme`
 
-`snoutdata pheme`: change streams. See [Change streams](../cloud/change-streams.md).
+`snoutdata pheme`: change streams. See [Change streams](../cloud/change-streams.md), and
+[From another database into your project](../cloud/from-another-database.md).
 
 ### `auth anonymous`
 

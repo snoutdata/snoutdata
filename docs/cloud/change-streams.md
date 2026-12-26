@@ -218,8 +218,8 @@ changes from now instead, turn off **Copy existing rows first** (`--copy-mode no
 ## From another database into your project
 
 A change stream can also run the other way. It copies the tables you name from another database into your
-project, then follows every change. When that database is in a private network, run Pheme on your side:
-[snout-pheme](https://github.com/snoutdata/snout-pheme).
+project, then follows every change. We can run it, or you run it in your own network when that database is private.
+Every step is in [From another database into your project](./from-another-database.md).
 
 ## Pause one destination
 
