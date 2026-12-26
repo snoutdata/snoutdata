@@ -52,6 +52,7 @@ Pheme copies rows, not table definitions, so the tables have to be there first.
 - **Foreign keys:** when we run it, add those between the copied tables only at the end, when Pheme has stopped (see
   [Switch your app over](#switch-your-app-over)). When you run it, they can be there from the start, and the tables they
   join have to be empty.
+- **Use ordinary tables,** each on one server and not split over several, for as long as Pheme writes to them.
 - **Triggers** on these tables run for every row Pheme writes. Leave out the ones that should not.
 
 While Pheme runs, let nothing else write to these tables. It does not look at rows changed in your project.
