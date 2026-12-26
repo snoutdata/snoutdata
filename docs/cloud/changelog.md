@@ -18,6 +18,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 - Notice: when a project's database, or another part of the project, can't be started, the project's page now
   says so, and that we have been told.
+- Fixed: on projects with dedicated servers, nested transactions work as they do on Postgres itself, also in
+  Django and Rails: a savepoint right after `BEGIN`, `COMMIT AND CHAIN` and `COMMIT PREPARED`.
 
 ## 2026-12-25
 
