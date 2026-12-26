@@ -49,8 +49,9 @@ Pheme copies rows, not table definitions, so the tables have to be there first.
   id in an `always` column.
 - **A column the other database calculates** is a plain column here. Its value is copied.
 - **A column that can be empty there** can be NULL here.
-- **Foreign keys:** when we run it, add those between the copied tables after the first copy. When you run it, they
-  can be there from the start, and the tables they join have to be empty.
+- **Foreign keys:** when we run it, add those between the copied tables only at the end, when Pheme has stopped (see
+  [Switch your app over](#switch-your-app-over)). When you run it, they can be there from the start, and the tables they
+  join have to be empty.
 - **Triggers** on these tables run for every row Pheme writes. Leave out the ones that should not.
 - **Tables split over several servers** cannot be written to by Pheme.
 
