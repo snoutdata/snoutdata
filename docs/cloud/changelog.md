@@ -19,8 +19,7 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 - **Security fix:** on projects with dedicated servers, settings a client gives in its login options, such as
   `options=-c search_path=...`, stay with that client. In transaction mode, another client of the same database
   user could get them. If your policies or schemas depend on such a setting, that client could see or change
-  rows that were not meant for it. Settings made with `SET` were not affected. There is nothing to change in
-  your app.
+  rows that were not meant for it. Settings made with `SET` were not affected.
 - Fixed: on projects with dedicated servers, a transaction whose first statement is refused because the database
   can't be reached stays failed until its end, as on Postgres itself.
 
