@@ -20,6 +20,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   `options=-c search_path=...`, stay with that client. In transaction mode, another client of the same database
   user could get them. If your policies or schemas depend on such a setting, that client could see or change
   rows that were not meant for it. Settings made with `SET` were not affected.
+- Notice: a project's page now also says when its database is running but doesn't answer, and that we have been
+  told.
 - Fixed: on projects with dedicated servers, a transaction whose first statement is refused because the database
   can't be reached stays failed until its end, as on Postgres itself.
 - Fixed: a project with a very large number of clients stayed partly unreachable after a pause, a move or a size
