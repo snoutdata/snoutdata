@@ -16,6 +16,12 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 ## 2026-12-28
 
+- **Security fix:** on projects with dedicated servers, very long SQL statements are limited, so one client can't slow
+  down the others.
+- **Security fix:** on projects with dedicated servers, roles and settings made with `SET` behave as on Postgres, also
+  when they are sent together with other statements.
+- **Security fix:** on projects with dedicated servers, the router's own connections to your database now use a
+  fixed `search_path`.
 - When you sign in with an emailed code and it doesn't arrive, the sign-in window now says what to try, and
   lets you change the email address.
 
