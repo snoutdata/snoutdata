@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-28
+
+- When you sign in with an emailed code and it doesn't arrive, the sign-in window now says what to try, and
+  lets you change the email address.
+
 ## 2026-12-27
 
 - **Security fix:** on projects with dedicated servers, settings a client gives in its login options, such as
