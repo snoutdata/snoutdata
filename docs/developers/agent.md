@@ -305,7 +305,7 @@ It is shown once. Only its hash is stored.
 
 ```
 NAME        ID                                    SHARE
-SolarPanda  2f0c9d1e-2b4a-4a77-9d1e-1c0a5b7d3f21  yes
+Acme        2f0c9d1e-2b4a-4a77-9d1e-1c0a5b7d3f21  yes
 ```
 
 A team you can see but cannot share into is listed with the reason in the SHARE column rather than

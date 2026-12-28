@@ -28,14 +28,14 @@ openssl pkey -in signing-key.pem -pubout -out signing-key.pub.pem  # public: goe
 Register the public key, naming it so your tokens can say which key signed them:
 
 ```bash
-snoutdata keys signing set --pem-file signing-key.pub.pem --kid staff-1 --issuer https://bamboo.example
+snoutdata keys signing set --pem-file signing-key.pub.pem --kid staff-1 --issuer https://acme.example
 ```
 
 If you already publish a JWKS (most identity providers do), register its URL instead and rotate
 keys there whenever you like:
 
 ```bash
-snoutdata keys signing set --jwks-url https://bamboo.example/.well-known/jwks.json --issuer https://bamboo.example
+snoutdata keys signing set --jwks-url https://acme.example/.well-known/jwks.json --issuer https://acme.example
 ```
 
 `--jwks-file` takes a JWKS you keep in a file. `--issuer` and `--audience` are optional: when set,
@@ -72,7 +72,7 @@ export function userToken(user) {
   const body = part({
     sub: user.id,
     role: 'snout_member',
-    iss: 'https://bamboo.example',
+    iss: 'https://acme.example',
     exp: Math.floor(Date.now() / 1000) + 3600,
     country: user.country
   })
