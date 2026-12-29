@@ -18,6 +18,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 - **Continue with ChatGPT.** Sign in to the dashboard with your ChatGPT account, beside Google, GitHub and your
   work email. If you already have an account with the same email address, you land in that account.
+- Fixed: when you connect an app such as ChatGPT or Claude and sign in with GitHub, ChatGPT or SSO on the way, you
+  come back to the page where you allow it.
 
 ## 2026-12-28
 
