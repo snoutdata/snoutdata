@@ -156,7 +156,7 @@ That is the difference between the two kinds of wake:
 | | What it is | Measured |
 | --- | --- | --- |
 | **Warm wake** | The data is still on the machine, so it is a start. | 1.1 s at 100 MB, 1.4 s at 500 MB |
-| **Cold wake** | The data is only in object storage, so it is a restore. | about 10.5 s at 100 MB, about 15 s at 500 MB |
+| **Cold wake** | The data is only in object storage, so it is a restore, and it opens once everything in the backup has been read. | about 15 s for a small project, longer with more data |
 
 Both were measured from the host, in region. A separate measurement of the whole path, taken on
 2026-09-05, reads **10 seconds at 8 MB and 21 seconds at 172 MB** for the restore itself, and

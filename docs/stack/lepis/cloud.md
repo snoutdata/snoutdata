@@ -7,6 +7,11 @@ description: Make a SnoutData Cloud project a Lepis cluster from the dashboard o
 
 # Clusters in SnoutData Cloud
 
+:::note
+Adding nodes and distributing tables are paused for now. A new version is on its way. Everything you
+have keeps running.
+:::
+
 A SnoutData Cloud project can become a cluster: the same project, the same connection string and the
 same password, with its large tables spread over several nodes by [Lepis](/stack/lepis/overview).
 Everything here is in the project's **Cluster** tab in the
