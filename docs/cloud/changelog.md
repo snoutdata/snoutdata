@@ -20,6 +20,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   Everything you have keeps running.
 - **Continue with ChatGPT.** Sign in to the dashboard with your ChatGPT account, beside Google, GitHub and your
   work email. If you already have an account with the same email address, you land in that account.
+- The dashboard has a new sign-in page. It marks the way you signed in last time on this browser, and links the
+  terms and the privacy policy.
 - Fixed: when you connect an app such as ChatGPT or Claude and sign in with GitHub, ChatGPT or SSO on the way, you
   come back to the page where you allow it.
 - Fixed: when a part of a project, such as sign-in, can't be started, the database keeps taking new connections.
