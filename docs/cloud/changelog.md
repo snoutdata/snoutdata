@@ -14,6 +14,11 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-29
+
+- **Continue with ChatGPT.** Sign in to the dashboard with your ChatGPT account, beside Google, GitHub and your
+  work email. If you already have an account with the same email address, you land in that account.
+
 ## 2026-12-28
 
 - **Security fix:** on projects with dedicated servers, very long SQL statements are limited, so one client can't slow
