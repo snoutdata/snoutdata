@@ -14,6 +14,16 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-30
+
+- Setting up a change stream from MySQL is easier: the dashboard asks for its tables, Amazon RDS and Aurora work
+  without a certificate, and text in latin1 is copied too.
+- A change stream from Amazon Aurora goes on by itself after a failover.
+- Change streams go on by themselves after your project's database restarts, and a destination that stands still
+  now says so.
+- On your own servers, `snout-pheme check` lists everything that would stop a copy before it starts, and
+  `skip_columns` leaves columns out of it.
+
 ## 2026-12-29
 
 - **Notice:** adding servers to a project and sharding its tables are paused for now. A new version is on its way.

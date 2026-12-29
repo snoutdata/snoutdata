@@ -28,7 +28,7 @@ Changes go one way, from the other database into your project. It reads
 
 | | We run it | You run it |
 |---|---|---|
-| Choose it when | the internet can reach your database | your database is in a private network, or its certificate comes from a private authority |
+| Choose it when | the internet can reach your database | your database is in a private network |
 | How | the dashboard or `snoutdata pheme` | one container in your network |
 | Connections | from us to your database | only outgoing: to your database and to your project |
 | Your database's password | kept encrypted by us | in a file on your machine. We never see it |
@@ -115,7 +115,7 @@ echo '{"username":"pheme_copy","password":"<password>"}' | snoutdata pheme conne
 
 **In the dashboard:** **Change streams** under **Stack**, then **Connectors** and **Add connector**. Add a **MySQL
 source**, and fill in **Tables**. Then add **Into this project**. The rows go to a schema with the
-database's own name. For another schema, use the CLI for this step, with `schema_map`.
+database's own name, or to the one you give as **Schema**.
 
 It starts within a minute.
 
@@ -129,7 +129,7 @@ pheme/
   settings.json
   source-password      the password for the other database, alone
   project-password     the password from step 2, alone
-  source-ca.pem        only if your database's certificate comes from a private authority
+  source-ca.pem        only if your database's certificate comes from an authority of your own
 ```
 
 `settings.json`:
@@ -162,16 +162,25 @@ pheme/
 |---|---|
 | `name` | The name of this copy. The same name goes on from the same place, so keep it |
 | `source` | The other database. Its settings are in its own section: [MySQL](#mysql) |
-| `ca_file` | The authority that signed your database's certificate. Leave it out when that is a public one |
+| `ca_file` | The authority that signed your database's certificate. Leave it out when that is a public one, and for Aurora and Amazon RDS |
 | `target_url_public` | Your project's address, without a user and password |
 | `schema_map` | From the other database's name to the schema in your project. Any schema but `pheme` |
 
 Both connections are encrypted and both certificates are checked. There is no setting to turn that off.
 
-Start it:
+See first whether the copy can start:
 
 ```
-docker run -d --name pheme --restart unless-stopped -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.5 /config/settings.json
+docker run --rm -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.6 check /config/settings.json
+```
+
+It lists everything that would stop it, in both databases at once: missing tables and columns, keys, character sets, rights, the
+binlog's settings. It copies nothing and changes nothing.
+
+Then start it:
+
+```
+docker run -d --name pheme --restart unless-stopped -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.6 /config/settings.json
 ```
 
 The container runs as user 1000, which has to be able to read the files. Run it once for each `name`.
@@ -185,7 +194,7 @@ The first copy takes every row once, then Pheme follows the changes made since i
 writing to the old database the whole time.
 
 **When we run it:** the **Connectors** page, or `snoutdata pheme`, shows the source and your project's side each with its state
-and how far behind it is. The source is **Live** once it has read every row.
+and how far behind it is. The source is **Copying** until it has read every row, then **Live**.
 
 **When you run it:** `docker logs pheme` prints `first copy` when it begins, and `first copy done` with the number of rows
 when it ends. If the settings file is wrong, it says what is wrong and ends. Your project knows too:
@@ -196,13 +205,10 @@ select source, state, detail, updated_at from pheme.place;
 
 | `state` | What it means |
 |---|---|
-| empty | The first copy is under way |
+| `copying` | The first copy is under way |
 | `live` | It follows the changes |
 | `retrying` | Something is away or refused. It tries again by itself, and `detail` says what |
 | `stopped` | It needs you. `detail` says why and what to do |
-
-A first copy that was interrupted says `retrying` until it is done, and `docker logs pheme` prints `first copy` when it goes
-on.
 
 ## Stop it, and start it again
 
@@ -306,23 +312,24 @@ To remove it at the end: `drop user 'pheme'@'%';`
 | `host`, `port` | On Aurora, the **cluster** (writer) endpoint, so a failover is followed. The port is 3306 unless you say another |
 | `database`, `tables` | One database, and the tables in it. For another database, start another copy |
 | `server_id` | Any number above 0 that no other reader of this MySQL's binlog uses. When we run it, one is chosen for you |
-| `zero_dates` | Only when you run it. MySQL allows the date `0000-00-00`, and Postgres does not. `stop`, the default, stops at the first one. `null` writes it as NULL |
+| `zero_dates` | MySQL allows the date `0000-00-00`, and Postgres does not. `stop`, the default, stops at the first one. `null` writes it as NULL. In the dashboard it is **Write zero dates as NULL** |
+| `skip_columns` | Only when you run it. Columns to leave out, by table: `{"customers": ["password"]}`. They are never read. A column of the table's key can't be left out |
 
 ### The certificate
 
 MySQL needs a certificate made for the name you give as `host`. The one MySQL makes for itself when it is installed
 names no host, so it is refused.
 
-- **We run it:** a certificate from a public authority.
-- **You run it:** one from any authority, with that authority's certificate as `ca_file`.
-- **Aurora and Amazon RDS** use Amazon's own authority, so run Pheme yourself, with this file as `ca_file`:
-  `https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem`.
+- **A public authority, Aurora and Amazon RDS:** nothing to set. Pheme knows them.
+- **An authority of your own:** give Pheme that authority's certificate, as **CA certificate** in the dashboard or as `ca_file`
+  when you run it.
 
 ### Keys and columns
 
 - **Each table needs a primary key,** or a unique key whose columns are all `NOT NULL` and whole (not only the first letters of a
   column).
-- **Text has to be UTF-8:** `utf8mb4`, `utf8mb3` or `ascii`. Convert a `latin1` column to `utf8mb4` first.
+- **Text** can be `utf8mb4`, `utf8mb3`, `ascii` or `latin1`, and arrives as UTF-8. Convert a column in another character set to
+  `utf8mb4` first.
 
 Types that go well together:
 
@@ -364,6 +371,7 @@ Pheme never skips a change. When it cannot be sure of one, it stops and says why
 |---|---|
 | The other database, your project or the network is away | Nothing. It tries again by itself |
 | A column is missing in your project, or cannot be NULL there | Change the table in your project. It goes on by itself |
+| Its login may read only some columns of a table | Give it the right to read the whole table. The message names the grant |
 | A zero date, when you run it | Set `zero_dates` to `null` and start it again |
 | Another value that does not fit Postgres: a number too large, a NUL character in text, a zero date when we run it | Correct it in the other database, then a new first copy. The old value is still in the list of changes, so it would stop there again |
 | A copied table was dropped or renamed there | A new first copy |
@@ -389,5 +397,5 @@ and nothing is lost. Let it catch up before you alter the same table again.
 
 We are working on these now:
 
-- **Aurora and Amazon RDS when we run it,** and certificates from an authority of your own.
-- **The schema as a field in the dashboard,** next to the tables you name.
+- **Adding a table to a copy that is running.**
+- **Seeing a copy you run yourself in the dashboard.**
