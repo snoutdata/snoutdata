@@ -119,6 +119,9 @@ snoutdata cluster scale --nodes 4               # Cloud: this many nodes, the ho
 Adding a node checks its Postgres version and settings and copies the roles and reference tables to
 it before it takes any range. A node is removed only once it holds nothing.
 
+Give a new node an empty database. If it already has tables of its own, keep them in a database of
+their own.
+
 ## Keyspaces and tables
 
 ```sh
