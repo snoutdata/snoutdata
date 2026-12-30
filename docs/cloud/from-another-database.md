@@ -220,8 +220,8 @@ select source, state, detail, updated_at from pheme.place;
 
 **When you run it:** `docker stop pheme`, and `docker start pheme`. Its place is saved in your project together with the
 rows, so nothing is missed and nothing is written twice. To run it on another machine, stop it here and start it there
-with the same files. The place stays held for up to a minute after a stop. Until then the new one waits, its log says that
-another program is copying, and it goes on by itself. If two run at once, only one writes.
+with the same files. It goes on at once. After a crash or a lost machine the place stays held for up to a minute: the new one waits,
+its log says that another program is copying, and it goes on by itself. If two run at once, only one writes.
 
 The other database must still have the changes made since. Stopped for longer than it keeps them, Pheme needs a new
 first copy.
@@ -230,6 +230,24 @@ first copy.
 
 - We run it: remove the source, which removes its whole stream, and add both connectors again.
 - You run it: `delete from pheme.place where source = 'shop';` and start the container.
+
+## Add a table later
+
+**When you run it:** the tables that are copied already go on, and the new one is copied beside them.
+
+1. Make the table in your project, empty, and give Pheme's login its rights, as in [step 2](#2-a-login-for-pheme-in-your-project).
+2. Add its name to `tables` in `settings.json`.
+3. Run the `check` from [step 4](#you-run-it). It says whether the table can be added.
+4. `docker restart pheme`. The other tables go on within seconds, from where they were.
+
+Until the new table has caught up, it has a row of its own in the dashboard and in `pheme.place`, named `shop + invoices`. Then
+that row is gone, and all of them are one copy again. If it can't be copied, its row says why, and the others go on.
+
+- **A foreign key to or from a table that is copied already:** add it in your project once the new table is live.
+- **One that changes rows by itself in MySQL** (`ON DELETE CASCADE`, `SET NULL`) between the two: that needs a new first copy of
+  both.
+
+**When we run it:** start another copy for it, or make a new first copy.
 
 ## Switch your app over
 
@@ -315,6 +333,7 @@ To remove it at the end: `drop user 'pheme'@'%';`
 | `host`, `port` | On Aurora, the **cluster** (writer) endpoint, so a failover is followed. The port is 3306 unless you say another |
 | `database`, `tables` | One database, and the tables in it. For another database, start another copy |
 | `server_id` | Any number above 0 that no other reader of this MySQL's binlog uses. When we run it, one is chosen for you |
+| `added_server_id` | Only when you run it. The number for the second reader, which copies a table you add later. One is chosen for you |
 | `zero_dates` | MySQL allows the date `0000-00-00`, and Postgres does not. `stop`, the default, stops at the first one. `null` writes it as NULL. In the dashboard it is **Write zero dates as NULL** |
 | `skip_columns` | Only when you run it. Columns to leave out, by table: `{"customers": ["password"]}`. They are never read. A column of the table's key can't be left out |
 
@@ -388,7 +407,6 @@ and nothing is lost. Let it catch up before you alter the same table again.
 
 - **You make the tables, Pheme brings the rows.** Indexes, views, functions, users and counters are yours to set: see step 1
   and [Switch your app over](#switch-your-app-over).
-- **A table more, later:** start another copy for it, or make a new first copy.
 - **Let only Pheme write to these tables** while it runs. The next change to a row in the other database writes over what
   you changed in it.
 - **Large rows:** up to 16 MB when we run it. When you run it, up to a sixth of the memory you give the container, so about
@@ -400,4 +418,4 @@ and nothing is lost. Let it catch up before you alter the same table again.
 
 We are working on this now:
 
-- **Adding a table to a copy that is running.**
+- **Adding a table to a copy that we run.**
