@@ -398,7 +398,6 @@ and nothing is lost. Let it catch up before you alter the same table again.
 
 ## Coming soon
 
-We are working on these now:
+We are working on this now:
 
 - **Adding a table to a copy that is running.**
-- **Seeing a copy you run yourself in the dashboard.**
