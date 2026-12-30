@@ -22,9 +22,11 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   work email. If you already have an account with the same email address, you land in that account.
 - The dashboard has a new sign-in page. It marks the way you signed in last time on this browser, and links the
   terms and the privacy policy.
+- When a project with its own failover can't take writes, its page now says so within about two minutes.
 - Fixed: when you connect an app such as ChatGPT or Claude and sign in with GitHub, ChatGPT or SSO on the way, you
   come back to the page where you allow it.
 - Fixed: when a part of a project, such as sign-in, can't be started, the database keeps taking new connections.
+- Fixed: a project you resume right after pausing it is ready again within seconds.
 
 ## 2026-12-28
 
