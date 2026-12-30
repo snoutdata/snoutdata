@@ -23,6 +23,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   now says so.
 - On your own servers, `snout-pheme check` lists everything that would stop a copy before it starts, and
   `skip_columns` leaves columns out of it.
+- The dashboard shows how a copy you run yourself is doing: its state, how far the first copy is, and its last sign of
+  life. [Where to find it](./from-another-database.md#5-see-how-far-it-is).
 
 ## 2026-12-29
 

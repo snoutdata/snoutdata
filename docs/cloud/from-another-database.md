@@ -197,7 +197,10 @@ writing to the old database the whole time.
 and how far behind it is. The source is **Copying** until it has read every row, then **Live**.
 
 **When you run it:** `docker logs pheme` prints `first copy` when it begins, and `first copy done` with the number of rows
-when it ends. If the settings file is wrong, it says what is wrong and ends. Your project knows too:
+when it ends. If the settings file is wrong, it says what is wrong and ends.
+
+The dashboard shows it too, at `https://dashboard.snoutdata.com/#/p/<ref>/streams`: the state of each copy, how many rows of a
+table are here during the first copy, and when Pheme last gave a sign of life. The same from SQL:
 
 ```sql
 select source, state, detail, updated_at from pheme.place;
