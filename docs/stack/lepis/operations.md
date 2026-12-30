@@ -208,6 +208,9 @@ snoutdata cluster verify      # every node holds only the rows its ranges say
 snoutdata cluster cleanup     # delete rows a node no longer owns, in batches, then vacuum
 ```
 
+It works on your cluster's tables on every node, so keep other tables on a node in a database of
+their own.
+
 A move verifies before it deletes anything; `verify` checks the whole cluster on demand, with a row
 count and an order-independent checksum per range.
 
