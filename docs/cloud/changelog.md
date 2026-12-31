@@ -14,6 +14,12 @@ What changed in SnoutData Cloud: the dashboard, your hosted projects, the `snout
 A **Notice** changes what your plan includes or how your data is kept. A **Security fix** says what
 was affected and that it is fixed; there is nothing to do unless it says so.
 
+## 2026-12-31
+
+- On your own servers, a table you add to a running copy is copied beside the others, which go on.
+  [How to add one](./from-another-database.md#add-a-table-later).
+- On your own servers, `snout-pheme` goes on at once after a restart.
+
 ## 2026-12-30
 
 - Setting up a change stream from MySQL is easier: the dashboard asks for its tables, Amazon RDS and Aurora work
@@ -25,9 +31,6 @@ was affected and that it is fixed; there is nothing to do unless it says so.
   `skip_columns` leaves columns out of it.
 - The dashboard shows how a copy you run yourself is doing: its state, how far the first copy is, and its last sign of
   life. [Where to find it](./from-another-database.md#5-see-how-far-it-is).
-- On your own servers, a table you add to a running copy is copied beside the others, which go on.
-  [How to add one](./from-another-database.md#add-a-table-later).
-- On your own servers, `snout-pheme` goes on at once after a restart.
 
 ## 2026-12-29
 
