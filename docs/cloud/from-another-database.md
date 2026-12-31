@@ -235,7 +235,7 @@ first copy.
 
 **When you run it:** the tables that are copied already go on, and the new one is copied beside them. This needs `snout-pheme` 0.1.7
 or later. With an older one, first remove the container (`docker rm -f pheme`) and start 0.1.7 with the same files. It goes on from
-its place within about a minute.
+its place within two minutes.
 
 1. Make the table in your project, empty, and give Pheme's login its rights, as in [step 2](#2-a-login-for-pheme-in-your-project).
 2. Add its name to `tables` in `settings.json`.
