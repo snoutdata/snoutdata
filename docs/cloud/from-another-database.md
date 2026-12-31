@@ -171,7 +171,7 @@ Both connections are encrypted and both certificates are checked. There is no se
 See first whether the copy can start:
 
 ```
-docker run --rm -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.6 check /config/settings.json
+docker run --rm -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.7 check /config/settings.json
 ```
 
 It lists everything that would stop it, in both databases at once: missing tables and columns, keys, character sets, rights, the
@@ -180,7 +180,7 @@ binlog's settings. It copies nothing and changes nothing.
 Then start it:
 
 ```
-docker run -d --name pheme --restart unless-stopped -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.6 /config/settings.json
+docker run -d --name pheme --restart unless-stopped -v "$PWD/pheme:/config:ro" ghcr.io/snoutdata/snout-pheme:0.1.7 /config/settings.json
 ```
 
 The container runs as user 1000, which has to be able to read the files. Run it once for each `name`.
@@ -233,7 +233,9 @@ first copy.
 
 ## Add a table later
 
-**When you run it:** the tables that are copied already go on, and the new one is copied beside them.
+**When you run it:** the tables that are copied already go on, and the new one is copied beside them. This needs `snout-pheme` 0.1.7
+or later. With an older one, first remove the container (`docker rm -f pheme`) and start 0.1.7 with the same files. It goes on from
+its place within about a minute.
 
 1. Make the table in your project, empty, and give Pheme's login its rights, as in [step 2](#2-a-login-for-pheme-in-your-project).
 2. Add its name to `tables` in `settings.json`.
