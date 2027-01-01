@@ -28,7 +28,7 @@ A stream reads with one replication slot, and a project has three.
 
 ## Turn it on
 
-- **Dashboard:** open the project, then **Change streams** under **Stack**. Name the tables,
+- **Dashboard:** open the project, then **Change streams** under **Database**. Name the tables,
   choose how many days changes are kept, and **Turn on**.
 - **CLI:**
 

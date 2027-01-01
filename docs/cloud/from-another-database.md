@@ -113,7 +113,7 @@ echo '{"username":"pheme_copy","password":"<password>"}' | snoutdata pheme conne
 - `--max-batch 1000` writes up to 1,000 changes at once. Without it they are written one by one, which is slow for a first
   copy.
 
-**In the dashboard:** **Change streams** under **Stack**, then **Connectors** and **Add connector**. Add a **MySQL
+**In the dashboard:** **Change streams** under **Database**, then **Connectors** and **Add connector**. Add a **MySQL
 source**, and fill in **Tables**. Then add **Into this project**. The rows go to a schema with the
 database's own name, or to the one you give as **Schema**.
 
