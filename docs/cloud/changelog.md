@@ -18,6 +18,8 @@ was affected and that it is fixed; there is nothing to do unless it says so.
 
 - In ChatGPT, Claude and other chat apps, your project list now says which SnoutData account you are signed in to.
   [How to use another account](./chat-apps.md#use-another-account).
+- When you ask to switch accounts in ChatGPT, the steps connect the new account before the old one is disconnected,
+  so SnoutData stays available in your chats.
 - When you connect an app, the page shows the account it will use first, with a button to use another one.
 - An app that tells SnoutData it was disconnected loses its access at once.
 

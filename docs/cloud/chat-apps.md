@@ -255,6 +255,12 @@ is signed in to.
    **Use another account** and sign in.
 3. Choose **Allow**, and ask the chat to list your projects: it says which account they are in.
 
+In ChatGPT, connect the new account before you disconnect the old one. Disconnecting your only account
+can remove SnoutData from ChatGPT. A chat then says SnoutData is unavailable, or tries to open it in
+its own browser. To add it back, open
+[SnoutData in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af8b83560c08191b429e364eae3c294)
+and connect again.
+
 Your projects stay as they are in both accounts.
 
 ## See also
