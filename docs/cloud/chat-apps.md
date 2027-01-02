@@ -243,6 +243,20 @@ the app asks you to connect again the next time it is used.
 
 <ConnectedApps />
 
+## Use another account
+
+One connection is one SnoutData account. When the chat lists your projects it says which account it
+is signed in to.
+
+1. In ChatGPT, open [SnoutData](https://chatgpt.com/plugins/plugin_asdk_app_6af8b83560c08191b429e364eae3c294),
+   then **Settings**, then **Connect another account**. ChatGPT can keep several. In another chat app,
+   disconnect SnoutData in its settings and connect it again.
+2. On the SnoutData page, check the account shown first. If it is not the one you want, choose
+   **Use another account** and sign in.
+3. Choose **Allow**, and ask the chat to list your projects: it says which account they are in.
+
+Your projects stay as they are in both accounts.
+
 ## See also
 
 - [Getting started](./getting-started.md): the same projects, from the dashboard and the CLI.
